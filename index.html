@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend Authentication System Presentation - Enhanced UI with Images</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for a modern, attractive UI (Dark Mode / Frosted Glass) */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0d1a29;
+      /* Deep dark blue background */
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      padding: 4rem 8vw;
+      transition: opacity 0.6s ease-in-out;
+      opacity: 0;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Frosted Glass Effect for Slide Content Card */
+    .slide-content {
+      background-color: rgba(255, 255, 255, 0.08);
+      /* Semi-transparent background */
+      backdrop-filter: blur(8px);
+      /* Frosted glass effect */
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      /* Subtle border */
+      padding: 3.5rem 5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.5);
+      /* Stronger shadow for floating effect */
+      max-width: 1000px;
+      width: 100%;
+      height: 85%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #e2e8f0;
+      /* Light text for dark background */
+    }
+
+    /* Custom Bullet Styles */
+    .list-style-disc>li {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .list-style-disc>li::before {
+      content: "\2022";
+      color: #22d3ee;
+      /* Cyan accent color */
+      font-weight: bold;
+      display: inline-block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.25em;
+    }
+
+    /* Navigation Bar Enhancement */
+    #nav-controls {
+      background-color: rgba(30, 41, 59, 0.8);
+      /* Dark, translucent background */
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .slide-content {
+        padding: 2rem;
+        height: 95%;
+      }
+
+      .slide {
+        padding: 2rem 5vw;
+      }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-dark': '#0d1a29',
+            'accent-teal': '#14b8a6', /* Teal 500 */
+            'accent-cyan': '#22d3ee', /* Cyan 400 */
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="overflow-hidden">
+
+  <div id="presentation-container" class="relative">
+
+    <div id="slide-1" class="slide active justify-center items-center">
+      <div class="slide-content flex-row bg-transparent border-t-8 border-accent-teal shadow-2xl">
+
+        <div class="w-1/2 pr-10 text-left">
+          <p class="text-sm sm:text-base text-accent-cyan mb-3 font-semibold tracking-widest uppercase">SUMMER
+            INTERNSHIP 2025</p>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-4">
+            Backend Authentication System
+          </h1>
+          <h2 class="text-2xl sm:text-4xl font-light text-accent-teal mb-10">
+            Powered by <span class="font-bold text-accent-cyan">Node.js</span>
+          </h2>
+
+          <div class="mt-auto pt-10">
+            <p class="text-xl text-gray-300 font-medium">Rama Kanwar</p>
+            <p class="text-lg text-gray-400">B.Tech (Information Technology)</p>
+            <p class="text-md text-gray-500">M.L.V. Textile and Engineering College, Bhilwara</p>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+
+    <div id="slide-2" class="slide justify-center items-center">
+      <div class="slide-content">
+        <h2 class="text-4xl font-bold text-white mb-8 border-b-2 pb-3 border-accent-teal/50">
+          <span class="text-accent-cyan">Core</span> Objectives
+        </h2>
+        <ul class="space-y-5 text-gray-300 list-none list-style-disc text-lg">
+          <li><span class="font-semibold text-accent-teal">Secure User Authentication:</span> Building a robust system
+            with Node.js to ensure data integrity.</li>
+          <li><span class="font-semibold text-accent-teal">Email Verification (OTP):</span> Implementing email-based One
+            Time Password for enhanced account validation.</li>
+          <li><span class="font-semibold text-accent-teal">Secure MongoDB Storage:</span> Protecting sensitive user data
+            from unauthorized access in the NoSQL database.</li>
+          <li><span class="font-semibold text-accent-teal">Advanced Password Security:</span> Utilizing **bcrypt
+            hashing** to render passwords unreadable even if the database is compromised.</li>
+          <li><span class="font-semibold text-accent-teal">Reusable Module Design:</span> Creating a module for easy
+            integration across multiple future applications (To-Do, Finance, Weather).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="slide-3" class="slide justify-center items-center">
+      <div class="slide-content">
+        <h2 class="text-4xl font-bold text-white mb-8 border-b-2 pb-3 border-accent-teal/50">
+          <span class="text-accent-cyan">Workflow</span> & Technology Stack
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 h-full pt-4">
+          <div>
+            <h3 class="text-2xl font-semibold text-accent-teal mb-5 flex items-center">
+              <svg class="w-6 h-6 mr-3 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                </path>
+              </svg>
+              Authentication Flow
+            </h3>
+            <ol class="space-y-3 text-gray-300 list-decimal pl-5">
+              <li>User signs up (Email, Username, Password).</li>
+              <li>OTP is dispatched via email (Nodemailer).</li>
+              <li>User validates OTP on the verification screen.</li>
+              <li>Successful verification leads to the Login interface.</li>
+              <li>Login grants access to the main Homepage.</li>
+              <li>Credentials stored securely in MongoDB (Hashed).</li>
+            </ol>
+          </div>
+
+          <div class="mt-4 md:mt-0 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-semibold text-accent-teal mb-5 flex items-center">
+                <svg class="w-6 h-6 mr-3 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9.75 17L9.25 21L13.25 19L13.75 15M21 12a9 9 0 00-9-9 9 9 0 00-9 9 9 9 0 009 9 9 9 0 009-9z">
+                  </path>
+                </svg>
+                Tech Stack
+              </h3>
+              <ul class="space-y-3 text-gray-300 list-none pl-0 mb-6">
+                <li class="pb-1"><span class="font-bold text-accent-cyan">Node.js:</span> Core Backend Server</li>
+                <li class="pb-1"><span class="font-bold text-accent-cyan">Express.js:</span> Routing and Middleware</li>
+                <li class="pb-1"><span class="font-bold text-accent-cyan">MongoDB:</span> Scalable NoSQL Database</li>
+                <li class="pb-1"><span class="font-bold text-accent-cyan">Bcrypt:</span> Strong Password Hashing</li>
+              </ul>
+            </div>
+
+            <div
+              class="w-full h-32 bg-gray-700 rounded-lg shadow-xl overflow-hidden flex items-center justify-center border-2 border-accent-teal/50">
+              <img src="database.png" alt="Database Schema/Icon" class="w-full h-full object-contain p-2"
+                onerror="this.src='https://via.placeholder.com/400x130?text=Database+Image+Placeholder'; this.onerror=null;">
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="slide-4" class="slide justify-center items-center">
+      <div class="slide-content flex-row">
+        <div class="w-1/2 pr-8">
+          <h2 class="text-4xl font-bold text-white mb-8 border-b-2 pb-3 border-accent-teal/50">
+            <span class="text-accent-cyan">System</span> Key Features
+          </h2>
+          <ul class="space-y-6 text-gray-300 list-none list-style-disc text-lg">
+            <li><span class="font-semibold text-accent-teal">Verified Access Control:</span> Secure account creation and
+              login flow.</li>
+            <li><span class="font-semibold text-accent-teal">Two-Factor Validation (OTP):</span> Adds a critical
+              security layer.</li>
+            <li><span class="font-semibold text-accent-teal">Advanced Cryptography:</span> Passwords protected with
+              **bcrypt hashing**.</li>
+            <li><span class="font-semibold text-accent-teal">Robust Session Management:</span> Implements secure
+              handling of user sessions.</li>
+          </ul>
+        </div>
+
+        <div class="w-1/2 flex items-center justify-center">
+          <div
+            class="w-full h-80 bg-gray-700 rounded-lg shadow-xl overflow-hidden flex items-center justify-center border-2 border-accent-cyan/50">
+            <img src="otp.png" alt="OTP Verification Screenshot" class="w-full h-full object-contain rounded-lg p-4"
+              onerror="this.src='https://via.placeholder.com/400x320?text=OTP+Verification+Image+Placeholder'; this.onerror=null;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="slide-5" class="slide justify-center items-center">
+      <div class="slide-content flex flex-col justify-center items-center h-full">
+        <h2 class="text-4xl font-bold text-white mb-10 border-b-2 pb-3 border-accent-teal/50">
+          Architectural <span class="text-accent-cyan">Flow Diagram</span>
+        </h2>
+
+        <div class="w-full max-w-xl mx-auto flex flex-col items-center space-y-4">
+
+          <div
+            class="bg-accent-teal text-primary-dark p-4 rounded-xl shadow-lg hover:shadow-accent-teal/50 transition-all duration-300 w-full text-center font-bold text-xl">
+            1. User Interaction (Signup Form)
+          </div>
+
+          <svg class="w-8 h-8 text-accent-cyan animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+
+          <div
+            class="bg-gray-700 text-white p-4 rounded-xl shadow-lg hover:shadow-gray-600/50 transition-all duration-300 w-full text-center font-bold text-xl">
+            2. Backend Processing (Node.js/Express)
+          </div>
+
+          <svg class="w-8 h-8 text-accent-cyan animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+
+          <div class="flex justify-between w-full space-x-4">
+            <div
+              class="bg-accent-cyan text-primary-dark p-3 rounded-xl shadow-lg hover:shadow-accent-cyan/50 transition-all duration-300 w-1/2 text-center font-bold">
+              3a. Email OTP Verification
+            </div>
+            <div
+              class="bg-yellow-500 text-primary-dark p-3 rounded-xl shadow-lg hover:shadow-yellow-400/50 transition-all duration-300 w-1/2 text-center font-bold">
+              3b. Hashing & MongoDB Storage
+            </div>
+          </div>
+
+          <svg class="w-8 h-8 text-accent-cyan animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+
+          <div
+            class="bg-blue-600 text-white p-4 rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300 w-full text-center font-bold text-xl">
+            4. Final Access (Login & Homepage)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="slide-6" class="slide justify-center items-center">
+      <div class="slide-content">
+        <h2 class="text-4xl font-bold text-white mb-8 border-b-2 pb-3 border-accent-teal/50">
+          <span class="text-accent-cyan">Future</span> Scope & Roadmap
+        </h2>
+        <ul class="space-y-6 text-gray-300 list-none list-style-disc text-lg">
+          <li><span class="font-semibold text-accent-teal">JWT Session Management:</span> Implement JSON Web Tokens for
+            stateless and secure API session handling.</li>
+          <li><span class="font-semibold text-accent-teal">Role-based Access Control (RBAC):</span> Integrate roles
+            (Admin, Moderator, User) to manage authorization levels.</li>
+          <li><span class="font-semibold text-accent-teal">Secure Account Recovery:</span> Add robust Forgot/Reset
+            Password features using token-based verification.</li>
+          <li><span class="font-semibold text-accent-teal">Multi-Platform Integration:</span> Extend the authentication
+            service to support mobile applications (iOS/Android).</li>
+          <li><span class="font-semibold text-accent-teal">Third-Party OAuth Login:</span> Incorporate Google, GitHub,
+            or other OAuth providers for streamlined sign-in options.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="slide-7" class="slide justify-center items-center">
+      <div class="slide-content text-center">
+        <h2 class="text-4xl font-bold text-white mb-12 border-b-2 pb-3 border-accent-teal/50">
+          <span class="text-accent-cyan">Project</span> Conclusion
+        </h2>
+        <ul class="space-y-5 text-gray-300 list-none list-style-disc text-xl max-w-2xl mx-auto text-left">
+          <li>Completed a **secure and modular** end-to-end authentication flow.</li>
+          <li>Successfully implemented **Email OTP** for reliable user authenticity.</li>
+          <li>Achieved strong security with **bcrypt hashing** and secure MongoDB storage.</li>
+          <li>Delivered a **reusable authentication module** ready for integration into future projects.</li>
+        </ul>
+        <div class="mt-16">
+          <p class="text-4xl font-extrabold text-accent-teal">Thank You!</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="nav-controls"
+    class="fixed bottom-0 left-0 right-0 p-4 backdrop-blur-sm shadow-2xl flex justify-between items-center z-50">
+    <button id="prev-btn"
+      class="px-8 py-3 bg-gray-600 text-white rounded-lg font-semibold transition hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg">
+      &larr; Previous
+    </button>
+    <div id="slide-counter" class="text-lg font-medium text-accent-cyan">
+      Slide 1 of 7
+    </div>
+    <button id="next-btn"
+      class="px-8 py-3 bg-accent-teal text-primary-dark rounded-lg font-bold transition hover:bg-accent-cyan disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg">
+      Next &rarr;
+    </button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const slideCounter = document.getElementById('slide-counter');
+    let currentSlideIndex = 0;
+    const totalSlides = slides.length;
+
+    /**
+     * Updates the visibility of the slides and the navigation buttons.
+     * @param {number} newIndex - The index of the slide to show.
+     */
+    function updateSlide(newIndex) {
+      if (newIndex < 0 || newIndex >= totalSlides) {
+        return;
+      }
+
+      // Hide the current slide smoothly
+      slides[currentSlideIndex].classList.remove('active');
+      slides[currentSlideIndex].style.opacity = '0';
+
+      // Update index
+      currentSlideIndex = newIndex;
+
+      // Show the new slide smoothly
+      const newSlide = slides[currentSlideIndex];
+      newSlide.style.display = 'flex';
+      setTimeout(() => {
+        newSlide.classList.add('active');
+        newSlide.style.opacity = '1';
+      }, 50);
+
+      // Update counter
+      slideCounter.textContent = `Slide ${currentSlideIndex + 1} of ${totalSlides}`;
+
+      // Update button states
+      prevBtn.disabled = currentSlideIndex === 0;
+      nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+
+      // Ensure hidden slides are truly hidden after transition
+      slides.forEach((slide, index) => {
+        if (index !== currentSlideIndex) {
+          setTimeout(() => {
+            slide.style.display = 'none';
+          }, 600); // Match CSS transition duration
+        }
+      });
+    }
+
+    // Event Listeners for buttons
+    nextBtn.addEventListener('click', () => {
+      updateSlide(currentSlideIndex + 1);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      updateSlide(currentSlideIndex - 1);
+    });
+
+    // Initialize presentation
+    window.onload = function () {
+      updateSlide(0);
+    };
+  </script>
+
+</body>
+
+</html>
